@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Golden Crest Poultry</title>
+  <!-- Paystack Inline SDK (Replace key in script below with your real Golden Crest Paystack Public Key) -->
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+  <!-- PayPal SDK (Replace client-id=sb with your real Golden Crest PayPal Client ID) -->
+  <script src="https://www.paypal.com/sdk/js?client-id=sb&currency=USD"></script>
+  <style>
+    :root {
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --gold: #d97706;
+      --gold-dark: #b45309;
+      --gold-soft: #fef3c7;
+      --forest: #15803d;
+      --forest-soft: #dcfce7;
+      --ink: #1c1917;
+      --muted: #57534e;
+      --border: #e7e5e4;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Marquee Strip */
+    .marquee-bar {
+      background: var(--ink);
+      color: #fef3c7;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.45rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+      border-bottom: 1px solid #292524;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      gap: 3rem;
+      padding-left: 100%;
+      animation: marqueeScroll 22s linear infinite;
+    }
+
+    .marquee-bar:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-item span {
+      color: #fbbf24;
+      font-weight: 700;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0.75rem 4%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      background: var(--gold);
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .brand span {
+      color: var(--gold);
+    }
+
+    nav.top-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      padding: 0.42rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+    }
+
+    .nav-btn.dev-tab { color: var(--forest); }
+    .nav-btn.dev-tab.active { background: var(--forest-soft); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .call-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: var(--forest-soft);
+      color: var(--forest);
+      text-decoration: none;
+      padding: 0.42rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .cart-pill {
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .cart-count {
+      background: var(--gold);
+      color: #fff;
+      padding: 0.05rem 0.42rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+    }
+
+    /* Main Container */
+    main.container {
+      flex: 1;
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1.4rem 4% 2.5rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 18px;
+      padding: 1.6rem;
+      margin-bottom: 1.6rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .hero h1 {
+      font-size: 1.55rem;
+      line-height: 1.25;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      max-width: 480px;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      background: var(--gold);
+      color: #fff;
+      border: none;
+      padding: 0.6rem 1rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      text-decoration: none;
+    }
+
+    .btn:hover { background: var(--gold-dark); }
+    .btn-green { background: var(--forest); }
+    .btn-green:hover { background: #166534; }
+    .btn-dark { background: var(--ink); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .btn-sm { padding: 0.35rem 0.7rem; font-size: 0.78rem; }
+
+    /* Products */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.95rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .section-head h2 { font-size: 1.2rem; }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    @media (max-width: 480px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 1.32rem;
+      }
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .prod-icon { font-size: 1.9rem; margin-bottom: 0.45rem; }
+    .prod-title { font-size: 1rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .prod-desc { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.75rem; }
+
+    .prod-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      gap: 0.4rem;
+    }
+
+    .prod-price { font-size: 1rem; font-weight: 800; color: var(--gold-dark); }
+
+    .stock-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.18rem 0.5rem;
+      border-radius: 999px;
+      background: var(--forest-soft);
+      color: var(--forest);
+      white-space: nowrap;
+    }
+
+    .stock-tag.low {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    /* Cards & Forms */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 720px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.9rem;
+      margin-bottom: 0.75rem;
+      background: #fff;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .pass-wrap {
+      position: relative;
+      margin-bottom: 0.75rem;
+    }
+
+    .pass-wrap input {
+      margin-bottom: 0;
+      padding-right: 2.5rem;
+    }
+
+    .eye-btn {
+      position: absolute;
+      right: 0.6rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .social-stack {
+      display: grid;
+      gap: 0.45rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .social-btn {
+      width: 100%;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.55rem 0.8rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .divider {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin: 0.7rem 0;
+    }
+
+    /* Cart & Checkout */
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pay-methods {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-top: 0.65rem;
+    }
+
+    @media (max-width: 820px) {
+      .pay-methods { grid-template-columns: 1fr; }
+    }
+
+    .pay-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Developer Stats & Tables */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.95rem;
+    }
+
+    .stat-card span {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+      display: block;
+    }
+
+    .stat-card strong { font-size: 1.25rem; }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      min-width: 500px;
+    }
+
+    th, td {
+      padding: 0.6rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th { color: var(--muted); background: #fafaf9; }
+
+    .pill {
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill-paid { background: var(--forest-soft); color: var(--forest); }
+    .pill-pending { background: var(--gold-soft); color: var(--gold-dark); }
+    .pill-low { background: var(--danger-soft); color: var(--danger); }
+
+    .review-item {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .review-item:last-child { border-bottom: none; }
+
+    /* Footer */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 1.3rem 4%;
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .footer-links a, .footer-links button {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover, .footer-links button:hover {
+      color: var(--gold-dark);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.48);
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      z-index: 200;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      width: 100%;
+      max-width: 410px;
+      border-radius: 16px;
+      padding: 1.35rem;
+      border: 1px solid var(--border);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .tabs {
+      display: flex;
+      background: var(--bg);
+      padding: 0.25rem;
+      border-radius: 9px;
+      margin-bottom: 0.85rem;
+    }
+
+    .tab {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 0.45rem;
+      border-radius: 7px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.86rem;
+    }
+
+    .tab.active {
+      background: #fff;
+      color: var(--gold-dark);
+    }
+
+    .saved-chip {
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      border: 1px solid #fde68a;
+      border-radius: 999px;
+      padding: 0.24rem 0.65rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin: 0.2rem 0.2rem 0 0;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- MARQUEE WELCOME BAR -->
+  <div class="marquee-bar" aria-label="Welcome announcement">
+    <div class="marquee-track">
+      <div class="marquee-item">🐓 <span>Welcome to Golden Crest Poultry</span> — Healthy birds, fresh eggs &amp; chicks</div>
+      <div class="marquee-item">📞 Call us directly anytime • Pay via <span>M-Pesa Till, Paystack &amp; PayPal</span></div>
+      <div class="marquee-item">🌾 Quality farm stock raised with care at <span>Golden Crest Poultry</span></div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand" onclick="switchView('shop')">
+      <div class="brand-badge">🐓</div>
+      <div>Golden Crest <span>Poultry</span></div>
+    </div>
+
+    <nav class="top-nav">
+      <button class="nav-btn active" data-view="shop" onclick="switchView('shop')">Shop</button>
+      <button class="nav-btn" data-view="about" onclick="switchView('about')">About</button>
+      <button class="nav-btn" data-view="reviews" onclick="switchView('reviews')">Reviews</button>
+      <button class="nav-btn" data-view="contact" onclick="switchView('contact')">Contact</button>
+      <button class="nav-btn dev-tab hidden" id="nav-dev-btn" data-view="developer" onclick="switchView('developer')">Developer</button>
+    </nav>
+
+    <div class="header-actions">
+      <a class="call-pill" href="tel:+254700000000">📞 Call</a>
+      <button class="cart-pill" onclick="switchView('cart')">
+        🛒 Cart <span class="cart-count" id="cart-count">0</span>
+      </button>
+      <button class="btn btn-sm btn-outline" id="auth-open-btn" onclick="openAuthModal()">Login</button>
+      <div id="user-pill" class="hidden" style="display:flex; align-items:center; gap:0.4rem;">
+        <span id="user-display-name" style="font-size:0.82rem; font-weight:700;"></span>
+        <button class="btn btn-sm btn-outline" onclick="logoutUser()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. SHOP -->
+    <section id="view-shop">
+      <div class="hero">
+        <div>
+          <h1>Welcome to Golden Crest Poultry</h1>
+          <p>Fresh broilers, Kienyeji birds, farm eggs, and chicks—order easily and pay your way.</p>
+          <div class="hero-btns">
+            <a href="tel:+254700000000" class="btn btn-green">📞 Voice Call</a>
+            <button class="btn btn-outline" onclick="switchView('cart')">🛒 View Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>Poultry Stock</h2>
+      </div>
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+
+    <!-- 2. CART & CHECKOUT -->
+    <section id="view-cart" class="hidden">
+      <div class="card">
+        <div class="section-head">
+          <h2>🛒 Cart</h2>
+          <button class="btn btn-sm btn-outline" onclick="switchView('shop')">← Shop</button>
+        </div>
+        <div id="cart-items-list"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+          <strong>Total</strong>
+          <strong style="font-size:1.15rem; color:var(--gold-dark);" id="cart-total-kes">KES 0</strong>
+        </div>
+      </div>
+
+      <div class="card" id="checkout-card">
+        <h2 style="margin-bottom:0.75rem;">Checkout</h2>
+        <div class="grid-2">
+          <div>
+            <label>Delivery / Pick-up</label>
+            <input type="text" id="order-delivery" placeholder="Location or pick-up" />
+          </div>
+          <div>
+            <label>Phone</label>
+            <input type="tel" id="order-phone" placeholder="07XX XXX XXX" />
+          </div>
+        </div>
+
+        <div class="pay-methods">
+          <div class="pay-card">
+            <div>
+              <h3 style="font-size:0.95rem; margin-bottom:0.25rem;">📱 Buy Goods Till</h3>
+              <p style="font-size:0.8rem; color:var(--muted); margin-bottom:0.5rem;">
+                Till: <strong id="display-till-number">000000</strong>
+              </p>
+              <label>M-Pesa Code</label>
+              <input type="text" id="till-mpesa-code" placeholder="e.g. SL84K2P9MN" />
+            </div>
+            <button type="button" class="btn btn-green" style="width:100%;" onclick="checkoutWithTill()">Confirm Till</button>
+          </div>
+
+          <div class="pay-card">
+            <div>
+              <h3 style="font-size:0.95rem; margin-bottom:0.25rem;">💳 Paystack</h3>
+              <p style="font-size:0.8rem; color:var(--muted); margin-bottom:0.75rem;">
+                M-Pesa or card checkout.
+              </p>
+            </div>
+            <button type="button" class="btn" style="width:100%;" onclick="checkoutWithPaystack()">Pay Paystack</button>
+          </div>
+
+          <div class="pay-card">
+            <div>
+              <h3 style="font-size:0.95rem; margin-bottom:0.25rem;">🌐 PayPal</h3>
+              <div id="paypal-btn-slot" style="margin-bottom:0.4rem;"></div>
+            </div>
+            <button type="button" class="btn btn-dark" style="width:100%;" onclick="checkoutWithPayPalFallback()">Submit PayPal Ref</button>
+          </div>
+        </div>
+        <p id="checkout-status" style="margin-top:0.75rem; font-size:0.85rem; font-weight:700;"></p>
+      </div>
+    </section>
+
+    <!-- 3. ABOUT -->
+    <section id="view-about" class="hidden">
+      <div class="card">
+        <h2 style="margin-bottom:0.5rem;">About Us</h2>
+        <p style="color:var(--muted); font-size:0.92rem;">
+          Golden Crest Poultry supplies healthy broilers, Kienyeji birds, farm eggs, and chicks with reliable service and direct voice support.
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. BUYER REVIEWS -->
+    <section id="view-reviews" class="hidden">
+      <div class="grid-2">
+        <div class="card">
+          <h2 style="margin-bottom:0.65rem;">Leave a Comment</h2>
+          <form id="review-form">
+            <label>Rating</label>
+            <select id="review-rating">
+              <option value="5">⭐⭐⭐⭐⭐ (5/5)</option>
+              <option value="4">⭐⭐⭐⭐ (4/5)</option>
+              <option value="3">⭐⭐⭐ (3/5)</option>
+              <option value="2">⭐⭐ (2/5)</option>
+              <option value="1">⭐ (1/5)</option>
+            </select>
+            <label>Comment</label>
+            <textarea id="review-text" rows="2" placeholder="Your feedback..." required></textarea>
+            <button type="submit" class="btn">Post</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 style="margin-bottom:0.5rem;">Buyer Comments</h2>
+          <div id="reviews-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CONTACT US -->
+    <section id="view-contact" class="hidden">
+      <div class="grid-2">
+        <div class="card">
+          <h2 style="margin-bottom:0.5rem;">Direct Voice Call</h2>
+          <p style="font-size:0.88rem; color:var(--muted); margin-bottom:0.8rem;">
+            Call Golden Crest Poultry directly:
+          </p>
+          <a href="tel:+254700000000" class="btn btn-green" style="width:100%;">📞 Call +254 700 000 000</a>
+        </div>
+
+        <div class="card">
+          <h2 style="margin-bottom:0.5rem;">Contact Us</h2>
+          <form id="contact-form">
+            <label>Name</label>
+            <input type="text" id="contact-name" placeholder="Your name" required />
+            <label>Phone or Email</label>
+            <input type="text" id="contact-info" placeholder="07XX XXX XXX or email" required />
+            <label>Message</label>
+            <textarea id="contact-msg" rows="2" placeholder="Your message..." required></textarea>
+            <button type="submit" class="btn">Send</button>
+            <span id="contact-status" style="font-size:0.82rem; font-weight:700; color:var(--forest); margin-left:0.5rem;"></span>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. DEVELOPER PAGE (golden@goldencrestpoultry.local) -->
+    <section id="view-developer" class="hidden">
+      <div class="section-head">
+        <h2>Developer Tracker</h2>
+        <span class="pill pill-paid">golden@goldencrestpoultry.local</span>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <span>Revenue</span>
+          <strong id="dev-revenue">KES 0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Orders</span>
+          <strong id="dev-orders-count">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Low Stock</span>
+          <strong id="dev-low-stock-count" style="color:var(--danger);">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Most Needed</span>
+          <strong id="dev-top-item" style="font-size:0.98rem;">—</strong>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="font-size:1rem; margin-bottom:0.55rem;">Low Stock &amp; Restock</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Stock</th>
+                  <th>Status</th>
+                  <th>Add</th>
+                </tr>
+              </thead>
+              <tbody id="dev-stock-table"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:1rem; margin-bottom:0.55rem;">Frequently Needed</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Ordered</th>
+                  <th>Sales</th>
+                </tr>
+              </thead>
+              <tbody id="dev-demand-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:1rem; margin-bottom:0.55rem;">Orders</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Buyer</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Payment</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="dev-orders-table"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:1rem; margin-bottom:0.55rem;">Messages</h3>
+        <div id="dev-messages-list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div><strong>Golden Crest Poultry</strong> • Fresh birds, eggs &amp; chicks</div>
+      <div class="footer-links">
+        <button onclick="switchView('shop')">Shop</button>
+        <button onclick="switchView('about')">About</button>
+        <button onclick="switchView('reviews')">Reviews</button>
+        <button onclick="switchView('contact')">Contact</button>
+        <a href="tel:+254700000000">📞 Voice Call</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- AUTH & 6-DIGIT CODE MODAL -->
+  <div class="modal-backdrop hidden" id="auth-modal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+        <h3 style="font-size:1.05rem;">Account</h3>
+        <button class="btn btn-sm btn-outline" onclick="closeAuthModal()">✕</button>
+      </div>
+
+      <div id="saved-accounts-wrap" class="hidden" style="margin-bottom:0.75rem;">
+        <div style="font-size:0.74rem; font-weight:700; color:var(--muted);">Saved logins:</div>
+        <div id="saved-accounts-chips"></div>
+      </div>
+
+      <div class="social-stack">
+        <button type="button" class="social-btn" onclick="continueWithProvider('Google')">🔵 Continue with Google</button>
+        <button type="button" class="social-btn" onclick="continueWithProvider('Microsoft')">🪟 Continue with Microsoft</button>
+        <button type="button" class="social-btn" onclick="continueWithProvider('Apple')">🍎 Continue with Apple</button>
+      </div>
+
+      <div class="divider">— email —</div>
+
+      <div class="tabs">
+        <button class="tab active" id="tab-btn-login" onclick="switchAuthMode('login')">Login</button>
+        <button class="tab" id="tab-btn-signup" onclick="switchAuthMode('signup')">Sign Up</button>
+      </div>
+
+      <form id="login-form">
+        <label>Email</label>
+        <input type="email" id="login-email" placeholder="you@example.com" required />
+        <label>Password</label>
+        <div class="pass-wrap">
+          <input type="password" id="login-pass" placeholder="Password" required />
+          <button type="button" class="eye-btn" onclick="togglePassEye('login-pass', this)">👁️</button>
+        </div>
+        <button type="submit" class="btn" style="width:100%;">Login</button>
+      </form>
+
+      <form id="signup-form" class="hidden">
+        <label>Full Name</label>
+        <input type="text" id="signup-name" placeholder="Full name" required />
+        <label>Email</label>
+        <input type="email" id="signup-email" placeholder="you@example.com" required />
+        <label>Phone</label>
+        <input type="tel" id="signup-phone" placeholder="07XX XXX XXX" required />
+        <label>Password</label>
+        <div class="pass-wrap">
+          <input type="password" id="signup-pass" placeholder="Password" required />
+          <button type="button" class="eye-btn" onclick="togglePassEye('signup-pass', this)">👁️</button>
+        </div>
+        <label>Confirm Password</label>
+        <div class="pass-wrap">
+          <input type="password" id="signup-confirm" placeholder="Confirm password" required />
+          <button type="button" class="eye-btn" onclick="togglePassEye('signup-confirm', this)">👁️</button>
+        </div>
+        <button type="submit" class="btn btn-green" style="width:100%;">Send 6-Digit Code</button>
+      </form>
+
+      <div id="verify-code-box" class="hidden">
+        <p style="font-size:0.84rem; color:var(--muted); margin-bottom:0.6rem;">
+          6-digit code sent to <strong id="verify-target-email"></strong>
+          <span id="demo-code-hint" style="display:block; margin-top:0.25rem; color:var(--gold-dark); font-weight:700;"></span>
+        </p>
+        <label>6-Digit Code</label>
+        <input type="text" id="verify-code-input" maxlength="6" placeholder="000000" style="letter-spacing:0.22em; font-weight:800; text-align:center;" />
+        <button type="button" class="btn btn-green" style="width:100%;" onclick="confirmSixDigitCode()">Verify &amp; Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Replace with your real business credentials when ready
+    const DEV_EMAIL = "golden@goldencrestpoultry.local";
+    const MPESA_BUY_GOODS_TILL = "000000";
+    const PAYSTACK_PUBLIC_KEY = "pk_test_replace_with_golden_crest_paystack_key";
+    const PAYPAL_MERCHANT_EMAIL = "golden@goldencrestpoultry.local";
+
+    document.getElementById("display-till-number").textContent = MPESA_BUY_GOODS_TILL;
+
+    const DEFAULT_PRODUCTS = [
+      { id: "p1", icon: "🐓", name: "Broiler Chicken", desc: "Farm-raised broiler (~2kg).", price: 650, stock: 24, lowThreshold: 8 },
+      { id: "p2", icon: "🐔", name: "Improved Kienyeji", desc: "Free-range vaccinated bird.", price: 950, stock: 6, lowThreshold: 8 },
+      { id: "p3", icon: "🥚", name: "Farm Eggs (30)", desc: "Fresh tray of 30 eggs.", price: 450, stock: 18, lowThreshold: 10 },
+      { id: "p4", icon: "🐤", name: "Kienyeji Chicks (10)", desc: "Vaccinated day-old pack.", price: 1100, stock: 5, lowThreshold: 8 },
+      { id: "p5", icon: "🌾", name: "Starter Mash (20kg)", desc: "Balanced chick feed bag.", price: 1650, stock: 14, lowThreshold: 6 }
+    ];
+
+    let products = JSON.parse(localStorage.getItem("gcp_products")) || DEFAULT_PRODUCTS;
+    let users = JSON.parse(localStorage.getItem("gcp_users")) || [
+      { name: "Golden Crest Dev", email: DEV_EMAIL, phone: "0700000000", password: "admin", provider: "Email" }
+    ];
+    let currentUser = JSON.parse(localStorage.getItem("gcp_current_user")) || null;
+    let cart = JSON.parse(localStorage.getItem("gcp_cart")) || [];
+    let orders = JSON.parse(localStorage.getItem("gcp_orders")) || [];
+    let reviews = JSON.parse(localStorage.getItem("gcp_reviews")) || [
+      { author: "Faith W.", rating: 5, text: "Healthy birds and fast delivery.", date: "Dec 2, 2026" }
+    ];
+    let messages = JSON.parse(localStorage.getItem("gcp_messages")) || [];
+
+    let pendingSignup = null;
+    let generatedCode = "";
+    let paypalRendered = false;
+
+    function saveState() {
+      localStorage.setItem("gcp_products", JSON.stringify(products));
+      localStorage.setItem("gcp_users", JSON.stringify(users));
+      localStorage.setItem("gcp_current_user", JSON.stringify(currentUser));
+      localStorage.setItem("gcp_cart", JSON.stringify(cart));
+      localStorage.setItem("gcp_orders", JSON.stringify(orders));
+      localStorage.setItem("gcp_reviews", JSON.stringify(reviews));
+      localStorage.setItem("gcp_messages", JSON.stringify(messages));
+    }
+
+    function isDeveloper(user = currentUser) {
+      return user && user.email.trim().toLowerCase() === DEV_EMAIL;
+    }
+
+    function switchView(viewName) {
+      if (viewName === "developer" && !isDeveloper()) return;
+      document.querySelectorAll("main section").forEach(sec => sec.classList.add("hidden"));
+      document.getElementById("view-" + viewName).classList.remove("hidden");
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-view") === viewName);
+      });
+      if (viewName === "cart") {
+        renderCart();
+        renderPayPalButton();
+      }
+      if (viewName === "developer") renderDeveloperDashboard();
+      if (viewName === "reviews") renderReviews();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openAuthModal() {
+      document.getElementById("auth-modal").classList.remove("hidden");
+      document.getElementById("verify-code-box").classList.add("hidden");
+      renderSavedAccountsChips();
+    }
+
+    function closeAuthModal() {
+      document.getElementById("auth-modal").classList.add("hidden");
+    }
+
+    function switchAuthMode(mode) {
+      document.getElementById("tab-btn-login").classList.toggle("active", mode === "login");
+      document.getElementById("tab-btn-signup").classList.toggle("active", mode === "signup");
+      document.getElementById("login-form").classList.toggle("hidden", mode !== "login");
+      document.getElementById("signup-form").classList.toggle("hidden", mode !== "signup");
+      document.getElementById("verify-code-box").classList.add("hidden");
+    }
+
+    function togglePassEye(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      const show = inp.type === "password";
+      inp.type = show ? "text" : "password";
+      btn.textContent = show ? "🙈" : "👁️";
+    }
+
+    function renderSavedAccountsChips() {
+      const wrap = document.getElementById("saved-accounts-wrap");
+      const chips = document.getElementById("saved-accounts-chips");
+      if (!users.length) {
+        wrap.classList.add("hidden");
+        return;
+      }
+      wrap.classList.remove("hidden");
+      chips.innerHTML = users
+        .map(u => `<button type="button" class="saved-chip" onclick="quickSavedLogin('${encodeURIComponent(u.email)}')">${u.name}</button>`)
+        .join("");
+    }
+
+    function quickSavedLogin(encodedEmail) {
+      const email = decodeURIComponent(encodedEmail).toLowerCase();
+      const user = users.find(u => u.email.toLowerCase() === email);
+      if (!user) return;
+      currentUser = user;
+      saveState();
+      syncUserUI();
+      closeAuthModal();
+    }
+
+    function continueWithProvider(providerName) {
+      const email = prompt(`Enter your ${providerName} email:`);
+      if (!email || !email.includes("@")) return;
+      const cleanEmail = email.trim().toLowerCase();
+      let user = users.find(u => u.email.toLowerCase() === cleanEmail);
+      if (!user) {
+        const namePart = cleanEmail.split("@")[0].replace(/[._]/g, " ");
+        user = {
+          name: namePart.charAt(0).toUpperCase() + namePart.slice(1),
+          email: cleanEmail,
+          phone: "",
+          password: "",
+          provider: providerName
+        };
+        users.push(user);
+      }
+      currentUser = user;
+      saveState();
+      syncUserUI();
+      closeAuthModal();
+    }
+
+    document.getElementById("login-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("login-email").value.trim().toLowerCase();
+      const pass = document.getElementById("login-pass").value;
+      const user = users.find(u => u.email.toLowerCase() === email);
+      if (!user) return alert("Account not found. Sign up first.");
+      if (user.password && user.password !== pass) return alert("Wrong password.");
+      currentUser = user;
+      saveState();
+      syncUserUI();
+      closeAuthModal();
+    });
+
+    document.getElementById("signup-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("signup-name").value.trim();
+      const email = document.getElementById("signup-email").value.trim().toLowerCase();
+      const phone = document.getElementById("signup-phone").value.trim();
+      const pass = document.getElementById("signup-pass").value;
+      const confirm = document.getElementById("signup-confirm").value;
+
+      if (pass !== confirm) return alert("Passwords do not match.");
+      if (users.some(u => u.email.toLowerCase() === email)) return alert("Email already registered.");
+
+      generatedCode = String(Math.floor(100000 + Math.random() * 900000));
+      pendingSignup = { name, email, phone, password: pass, provider: "Email" };
+
+      document.getElementById("signup-form").classList.add("hidden");
+      document.getElementById("verify-code-box").classList.remove("hidden");
+      document.getElementById("verify-target-email").textContent = email;
+      document.getElementById("demo-code-hint").textContent = `Code: ${generatedCode}`;
+    });
+
+    function confirmSixDigitCode() {
+      const entered = document.getElementById("verify-code-input").value.trim();
+      if (!pendingSignup || entered !== generatedCode) return alert("Invalid 6-digit code.");
+      users.push(pendingSignup);
+      currentUser = pendingSignup;
+      pendingSignup = null;
+      generatedCode = "";
+      document.getElementById("verify-code-input").value = "";
+      saveState();
+      syncUserUI();
+      closeAuthModal();
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      saveState();
+      syncUserUI();
+      switchView("shop");
+    }
+
+    function syncUserUI() {
+      const openBtn = document.getElementById("auth-open-btn");
+      const userPill = document.getElementById("user-pill");
+      const devBtn = document.getElementById("nav-dev-btn");
+
+      if (currentUser) {
+        openBtn.classList.add("hidden");
+        userPill.classList.remove("hidden");
+        document.getElementById("user-display-name").textContent = currentUser.name;
+        if (currentUser.phone) document.getElementById("order-phone").value = currentUser.phone;
+        if (currentUser.name) document.getElementById("contact-name").value = currentUser.name;
+        if (currentUser.email) document.getElementById("contact-info").value = currentUser.email;
+      } else {
+        openBtn.classList.remove("hidden");
+        userPill.classList.add("hidden");
+      }
+
+      devBtn.classList.toggle("hidden", !isDeveloper());
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("product-grid");
+      grid.innerHTML = products
+        .map(p => {
+          const isLow = p.stock <= p.lowThreshold;
+          return `
+            <div class="product-card">
+              <div>
+                <div class="prod-icon">${p.icon}</div>
+                <div class="prod-title">${p.name}</div>
+                <div class="prod-desc">${p.desc}</div>
+              </div>
+              <div>
+                <div class="prod-meta">
+                  <span class="prod-price">KES ${p.price.toLocaleString()}</span>
+                  <span class="stock-tag ${isLow ? "low" : ""}">${p.stock > 0 ? p.stock + " left" : "Sold out"}</span>
+                </div>
+                <button class="btn" style="width:100%;" ${p.stock <= 0 ? "disabled" : ""} onclick="addToCart('${p.id}')">
+                  ${p.stock > 0 ? "Add to Cart" : "Sold Out"}
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function updateCartBadge() {
+      document.getElementById("cart-count").textContent = cart.reduce((s, c) => s + c.qty, 0);
+    }
+
+    function addToCart(productId) {
+      const prod = products.find(p => p.id === productId);
+      if (!prod || prod.stock <= 0) return;
+      const existing = cart.find(c => c.productId === productId);
+      if (existing) {
+        if (existing.qty < prod.stock) existing.qty += 1;
+      } else {
+        cart.push({ productId: prod.id, name: prod.name, price: prod.price, qty: 1 });
+      }
+      saveState();
+      updateCartBadge();
+    }
+
+    function changeCartQty(productId, delta) {
+      const idx = cart.findIndex(c => c.productId === productId);
+      if (idx === -1) return;
+      const prod = products.find(p => p.id === productId);
+      const nextQty = cart[idx].qty + delta;
+      if (nextQty <= 0) cart.splice(idx, 1);
+      else if (!prod || nextQty <= prod.stock) cart[idx].qty = nextQty;
+      saveState();
+      updateCartBadge();
+      renderCart();
+    }
+
+    function getCartTotal() {
+      return cart.reduce((s, c) => s + c.price * c.qty, 0);
+    }
+
+    function renderCart() {
+      const list = document.getElementById("cart-items-list");
+      document.getElementById("cart-total-kes").textContent = `KES ${getCartTotal().toLocaleString()}`;
+      if (!cart.length) {
+        list.innerHTML = `<p style="color:var(--muted); padding:0.5rem 0;">Cart is empty.</p>`;
+        return;
+      }
+      list.innerHTML = cart
+        .map(item => `
+          <div class="cart-item">
+            <div>
+              <strong>${item.name}</strong>
+              <div style="font-size:0.8rem; color:var(--muted);">KES ${item.price.toLocaleString()} each</div>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeCartQty('${item.productId}', -1)">−</button>
+              <strong>${item.qty}</strong>
+              <button class="qty-btn" onclick="changeCartQty('${item.productId}', 1)">+</button>
+              <strong style="margin-left:0.4rem;">KES ${(item.price * item.qty).toLocaleString()}</strong>
+            </div>
+          </div>
+        `)
+        .join("");
+    }
+
+    function finalizeOrder(paymentMethod, paymentRef) {
+      const total = getCartTotal();
+      if (!total || !cart.length) return alert("Cart is empty.");
+      const phone = document.getElementById("order-phone").value.trim() || (currentUser && currentUser.phone) || "N/A";
+
+      cart.forEach(item => {
+        const prod = products.find(p => p.id === item.productId);
+        if (prod) prod.stock = Math.max(0, prod.stock - item.qty);
+      });
+
+      orders.unshift({
+        id: "GCP-" + String(Date.now()).slice(-6),
+        customerName: currentUser ? currentUser.name : "Guest",
+        phone,
+        items: cart.map(c => ({ productId: c.productId, name: c.name, qty: c.qty, price: c.price })),
+        total,
+        paymentMethod,
+        paymentRef,
+        status: paymentMethod.startsWith("Till") ? "Pending" : "Paid"
+      });
+
+      cart = [];
+      saveState();
+      updateCartBadge();
+      renderProducts();
+      renderCart();
+
+      const statusEl = document.getElementById("checkout-status");
+      statusEl.style.color = "var(--forest)";
+      statusEl.textContent = `Order placed (${paymentRef}).`;
+    }
+
+    function ensureLoggedInForOrder() {
+      if (!currentUser) {
+        openAuthModal();
+        return false;
+      }
+      if (!cart.length) {
+        alert("Cart is empty.");
+        return false;
+      }
+      return true;
+    }
+
+    function checkoutWithTill() {
+      if (!ensureLoggedInForOrder()) return;
+      const code = document.getElementById("till-mpesa-code").value.trim().toUpperCase();
+      if (!code) return alert("Enter M-Pesa code.");
+      document.getElementById("till-mpesa-code").value = "";
+      finalizeOrder(`Till ${MPESA_BUY_GOODS_TILL}`, code);
+    }
+
+    function checkoutWithPaystack() {
+      if (!ensureLoggedInForOrder()) return;
+      const total = getCartTotal();
+      if (typeof PaystackPop === "undefined") return alert("Unavailable offline.");
+      PaystackPop.setup({
+        key: PAYSTACK_PUBLIC_KEY,
+        email: currentUser.email,
+        amount: Math.round(total * 100),
+        currency: "KES",
+        ref: "GCP-" + Date.now(),
+        channels: ["mobile_money", "card"],
+        callback: (res) => finalizeOrder("Paystack", res.reference)
+      }).openIframe();
+    }
+
+    function renderPayPalButton() {
+      const slot = document.getElementById("paypal-btn-slot");
+      if (!slot || paypalRendered || typeof paypal === "undefined") return;
+      paypalRendered = true;
+      paypal.Buttons({
+        style: { layout: "horizontal", height: 34, label: "pay" },
+        createOrder: (data, actions) => actions.order.create({
+          purchase_units: [{
+            description: "Golden Crest Poultry",
+            payee: { email_address: PAYPAL_MERCHANT_EMAIL },
+            amount: { value: Math.max(1, (getCartTotal() / 130)).toFixed(2) }
+          }]
+        }),
+        onApprove: (data, actions) => actions.order.capture().then(d => finalizeOrder("PayPal", "PP-" + d.id.slice(-6).toUpperCase()))
+      }).render("#paypal-btn-slot");
+    }
+
+    function checkoutWithPayPalFallback() {
+      if (!ensureLoggedInForOrder()) return;
+      const ref = prompt("Enter PayPal reference:");
+      if (!ref || !ref.trim()) return;
+      finalizeOrder("PayPal", ref.trim().toUpperCase());
+    }
+
+    document.getElementById("review-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!currentUser) return openAuthModal();
+      const rating = Number(document.getElementById("review-rating").value);
+      const text = document.getElementById("review-text").value.trim();
+      if (!text) return;
+      reviews.unshift({
+        author: currentUser.name,
+        rating,
+        text,
+        date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" })
+      });
+      e.target.reset();
+      saveState();
+      renderReviews();
+    });
+
+    function renderReviews() {
+      const box = document.getElementById("reviews-list");
+      box.innerHTML = reviews.length
+        ? reviews.map(r => `
+            <div class="review-item">
+              <div style="display:flex; justify-content:space-between; font-size:0.82rem;">
+                <strong>${r.author}</strong>
+                <span>${"⭐".repeat(r.rating)} • ${r.date}</span>
+              </div>
+              <p style="font-size:0.88rem; margin-top:0.2rem;">${r.text}</p>
+            </div>
+          `).join("")
+        : `<p style="color:var(--muted); font-size:0.86rem;">No comments yet.</p>`;
+    }
+
+    document.getElementById("contact-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("contact-name").value.trim();
+      const info = document.getElementById("contact-info").value.trim();
+      const msg = document.getElementById("contact-msg").value.trim();
+      if (!name || !info || !msg) return;
+      messages.unshift({ name, info, msg, date: new Date().toLocaleString() });
+      e.target.reset();
+      saveState();
+      document.getElementById("contact-status").textContent = "Sent";
+    });
+
+    function restockProduct(productId, amount = 10) {
+      if (!isDeveloper()) return;
+      const prod = products.find(p => p.id === productId);
+      if (prod) {
+        prod.stock += amount;
+        saveState();
+        renderProducts();
+        renderDeveloperDashboard();
+      }
+    }
+
+    function markOrderCompleted(orderId) {
+      if (!isDeveloper()) return;
+      const ord = orders.find(o => o.id === orderId);
+      if (ord) {
+        ord.status = "Completed";
+        saveState();
+        renderDeveloperDashboard();
+      }
+    }
+
+    function renderDeveloperDashboard() {
+      if (!isDeveloper()) return;
+
+      const revenue = orders.reduce((s, o) => s + o.total, 0);
+      const lowItems = products.filter(p => p.stock <= p.lowThreshold);
+
+      const demandMap = {};
+      products.forEach(p => { demandMap[p.id] = { name: p.name, qty: 0, revenue: 0 }; });
+      orders.forEach(o => {
+        o.items.forEach(item => {
+          if (!demandMap[item.productId]) demandMap[item.productId] = { name: item.name, qty: 0, revenue: 0 };
+          demandMap[item.productId].qty += item.qty;
+          demandMap[item.productId].revenue += item.qty * item.price;
+        });
+      });
+
+      const ranked = Object.values(demandMap).sort((a, b) => b.qty - a.qty);
+      document.getElementById("dev-revenue").textContent = `KES ${revenue.toLocaleString()}`;
+      document.getElementById("dev-orders-count").textContent = orders.length;
+      document.getElementById("dev-low-stock-count").textContent = lowItems.length;
+      document.getElementById("dev-top-item").textContent = ranked[0] && ranked[0].qty > 0 ? ranked[0].name : "—";
+
+      document.getElementById("dev-stock-table").innerHTML = products
+        .map(p => {
+          const isLow = p.stock <= p.lowThreshold;
+          return `
+            <tr>
+              <td>${p.icon} ${p.name}</td>
+              <td><strong>${p.stock}</strong></td>
+              <td><span class="pill ${isLow ? "pill-low" : "pill-paid"}">${isLow ? "Low" : "OK"}</span></td>
+              <td><button class="btn btn-sm btn-green" onclick="restockProduct('${p.id}', 10)">+10</button></td>
+            </tr>
+          `;
+        }).join("");
+
+      document.getElementById("dev-demand-table").innerHTML = ranked
+        .map(d => `
+          <tr>
+            <td>${d.name}</td>
+            <td><strong>${d.qty}</strong></td>
+            <td>KES ${d.revenue.toLocaleString()}</td>
+          </tr>
+        `).join("");
+
+      document.getElementById("dev-orders-table").innerHTML = orders.length
+        ? orders.map(o => {
+            const itemsTxt = o.items.map(i => `${i.qty}× ${i.name}`).join(", ");
+            const done = o.status === "Completed" || o.status === "Paid";
+            return `
+              <tr>
+                <td><strong>${o.customerName}</strong><br /><span style="font-size:0.76rem; color:var(--muted);">${o.phone}</span></td>
+                <td>${itemsTxt}</td>
+                <td><strong>KES ${o.total.toLocaleString()}</strong></td>
+                <td>${o.paymentMethod} • <code>${o.paymentRef}</code></td>
+                <td><span class="pill ${done ? "pill-paid" : "pill-pending"}">${o.status}</span></td>
+                <td>
+                  ${o.status !== "Completed"
+                    ? `<button class="btn btn-sm btn-dark" onclick="markOrderCompleted('${o.id}')">Done</button>`
+                    : `<span>✓</span>`}
+                </td>
+              </tr>
+            `;
+          }).join("")
+        : `<tr><td colspan="6">No orders yet.</td></tr>`;
+
+      document.getElementById("dev-messages-list").innerHTML = messages.length
+        ? messages.map(m => `
+            <div class="review-item">
+              <strong>${m.name}</strong> <span style="font-size:0.78rem; color:var(--muted);">(${m.info})</span>
+              <p style="font-size:0.86rem; margin-top:0.2rem;">${m.msg}</p>
+            </div>
+          `).join("")
+        : `<p style="color:var(--muted); font-size:0.86rem;">No messages yet.</p>`;
+    }
+
+    renderProducts();
+    updateCartBadge();
+    syncUserUI();
+    renderReviews();
+  </script>
+</body>
+</html>
